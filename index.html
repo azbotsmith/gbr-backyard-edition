@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
-<title>Great British Railways (Budget Edition) — A train-booking parody</title>
+<title>Great British Railways (Backyard Edition) — A train-booking parody</title>
 <meta name="description" content="A working parody train-booking front end built by AZ Botsmith in Mesa, Arizona. Demo tickets only.">
 <style>
 :root{--bg:#f5f2e8;--ink:#142c25;--muted:#41564d;--green:#123e32;--green2:#1b5141;--lime:#dcf578;--line:#d5d8cb;--paper:#fffefa;--orange:#ffd18a;--red:#a3261b;--control:#6d7d72}
@@ -283,25 +283,25 @@ dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:700px){.times .end .station-name{text-align:right}}
 </style>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Great British Railways (Budget Edition) — A train-booking parody">
+<meta property="og:title" content="Great British Railways (Backyard Edition) — A train-booking parody">
 <meta property="og:description" content="A working parody train-booking front end built by AZ Botsmith in Mesa, Arizona. Demo tickets only.">
-<meta property="og:url" content="https://azbotsmith.github.io/gbr-budget-edition/">
-<meta property="og:image" content="https://azbotsmith.github.io/gbr-budget-edition/desktop-hero.png">
+<meta property="og:url" content="https://azbotsmith.github.io/gbr-backyard-edition/">
+<meta property="og:image" content="https://azbotsmith.github.io/gbr-backyard-edition/desktop-hero.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1440">
 <meta property="og:image:height" content="1000">
 <meta property="og:image:alt" content="Parody train-booking page: All aboard. Mind the budget.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://azbotsmith.github.io/gbr-budget-edition/desktop-hero.png">
+<meta name="twitter:image" content="https://azbotsmith.github.io/gbr-backyard-edition/desktop-hero.png">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <div class="parody">Parody. Not affiliated with Great British Railways or DfT</div>
  <div class="wrap header-in">
-  <a class="brand" href="#top" aria-label="Great British Railways (Budget Edition), home">
+  <a class="brand" href="#top" aria-label="Great British Railways (Backyard Edition), home">
    <span class="brand-icon"><svg width="27" height="27" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="6" y="3" width="20" height="22" rx="6" stroke="currentColor" stroke-width="2.5"/><path d="M7 14h18M11 20h.1M21 20h.1M11 25l-3 5m13-5 3 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-   <span>Great British Railways<small>(Budget Edition)</small></span>
+   <span>Great British Railways<small>(Backyard Edition)</small></span>
   </a>
   <nav aria-label="Main">
    <a class="navlink" href="#planner">Plan a journey</a>
@@ -3157,7 +3157,7 @@ function qrSVG(text){
 function ticketView(){
  dialogView='tickets';$('dialogTitle').textContent=tickets.length>1?'Your demo e-tickets':'Your demo e-ticket';
  $('dialogBody').innerHTML='<div class="demo"><strong>DEMO — NOT VALID FOR TRAVEL.</strong>You have paid £0.00. Please don\'t try this at the barriers.</div>'+tickets.map(it=>
- '<article class="ticket"><div class="ticket-head"><span>Great British Railways (Budget Edition)</span><span>DEMO</span></div><div class="ticket-body"><div><div class="ticket-route"><span>'+it.j.from+'</span><span aria-hidden="true">→</span><span class="sr">to</span><span>'+it.j.to+'</span></div><h3 style="margin:0">'+esc(routeName(it.j))+'</h3><dl>'+
+ '<article class="ticket"><div class="ticket-head"><span>Great British Railways (Backyard Edition)</span><span>DEMO</span></div><div class="ticket-body"><div><div class="ticket-route"><span>'+it.j.from+'</span><span aria-hidden="true">→</span><span class="sr">to</span><span>'+it.j.to+'</span></div><h3 style="margin:0">'+esc(routeName(it.j))+'</h3><dl>'+
  [['Passenger',it.name],['Date',dateText(it.j.dep)],['Departure',clock(it.j.dep)+' UK time'],['Arrival',clock(it.j.arr)+(iso(it.j.arr)!==iso(it.j.dep)?' · '+dateText(it.j.arr):' UK time')],['Ticket',it.type],['Passengers',passengers[it.pax]],['Coach & seats','Coach '+it.coach+', '+(it.seats.includes(',')?'seats ':'seat ')+it.seats],['Demo fare',money(it.price.total)],['Railcard',cards[it.card].name.split(' — ')[0]],['Booking reference',it.ref]].map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+
  '</dl></div><div class="qr">'+qrSVG('DEMO - NOT VALID FOR TRAVEL | '+it.ref+' | '+it.j.from+'-'+it.j.to+' | '+iso(it.j.dep)+' '+clock(it.j.dep)+' | '+it.type)+'<p>Demo code only<br>Not valid for travel</p></div></div></article>').join('')+
  '<p class="muted" style="font-size:.85rem">Parody. Not affiliated with Great British Railways or DfT.</p><div class="actions no-print"><button class="btn secondary" type="button" id="printTicket">Print demo ticket'+(tickets.length>1?'s':'')+'</button><button class="btn grow" type="button" id="newJourney">Plan another journey</button></div>';
